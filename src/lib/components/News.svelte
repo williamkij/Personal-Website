@@ -7,7 +7,7 @@
     const news = [
       {
         date: "2026.12",
-        content: "My co-first-authored full paper has been conditionally accepted to ACM CHI 2027.",
+        content: "My co-first-authored full paper has been accepted to ACM CHI 2027! See you in Pittsburgh!",
         link: "",
         linkText: "",
         suffix: ""
