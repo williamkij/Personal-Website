@@ -1,6 +1,7 @@
 <script lang="ts">
   import Hero from "@/components/Hero.svelte";
   import News from "@/components/News.svelte";
+  import Publications from "@/components/Publications.svelte";
   import FeaturedProjects from "@/components/FeaturedProjects.svelte";
   import Playground from "@/components/Playground.svelte";
   import { onMount } from "svelte";
@@ -14,19 +15,28 @@
     let trail: { x: number; y: number; opacity: number }[] = [];
 
     function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = document.body.scrollHeight;
-    }
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+}
     resize();
     window.addEventListener("resize", resize);
 
     function onMouseMove(e: MouseEvent) {
-      // Add ripple
-      ripples.push({ x: e.pageX, y: e.pageY, radius: 0, opacity: 0.3 });
-      // Add trail dot
-      trail.push({ x: e.pageX, y: e.pageY, opacity: 0.5 });
-      if (trail.length > 30) trail.shift();
-    }
+  ripples.push({
+    x: e.clientX,
+    y: e.clientY,
+    radius: 0,
+    opacity: 0.3
+  });
+
+  trail.push({
+    x: e.clientX,
+    y: e.clientY,
+    opacity: 0.5
+  });
+
+  if (trail.length > 30) trail.shift();
+}
     window.addEventListener("mousemove", onMouseMove);
 
     function animate() {
@@ -61,7 +71,7 @@
 
     // Update canvas height on scroll
     const observer = new ResizeObserver(resize);
-    observer.observe(document.body);
+    observer.observe(canvas);
 
     return () => {
       window.removeEventListener("resize", resize);
@@ -73,10 +83,12 @@
 
 <canvas
   bind:this={canvas}
-  class="absolute top-0 left-0 pointer-events-none z-[1]"
+  aria-hidden="true"
+  class="fixed inset-0 w-full h-full pointer-events-none z-[1]"
 ></canvas>
 
 <Hero />
 <News />
+<Publications />
 <FeaturedProjects />
 <Playground />

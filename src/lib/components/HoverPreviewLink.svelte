@@ -19,16 +19,14 @@
     let isOpen = $state(false);
   </script>
   
-  <span
-    class="preview-wrapper"
-    onmouseenter={() => (isOpen = true)}
-    onmouseleave={() => (isOpen = false)}
-  >
+  <span class="preview-wrapper">
     <a
       {href}
       target="_blank"
       rel="noopener noreferrer"
       class="preview-link"
+      onmouseenter={() => (isOpen = true)}
+      onmouseleave={() => (isOpen = false)}
       onfocus={() => (isOpen = true)}
       onblur={() => (isOpen = false)}
       aria-label={label}

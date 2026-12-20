@@ -7,9 +7,55 @@
   }
 
   let { project }: Props = $props();
+  function revealCard(card: HTMLElement) {
+  if (
+    !("IntersectionObserver" in window) ||
+    !card.animate ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) return;
+
+  const rect = card.getBoundingClientRect();
+
+  if (rect.top < window.innerHeight && rect.bottom > 0) return;
+
+  const animation = card.animate(
+    [
+      { opacity: 0, translate: "0 12px" },
+      { opacity: 1, translate: "0 0" }
+    ],
+    {
+      duration: 550,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  );
+
+  animation.pause();
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      observer.disconnect();
+      animation.play();
+    },
+    {
+      rootMargin: "0px 0px -20px 0px"
+    }
+  );
+
+  observer.observe(card);
+
+  return {
+    destroy() {
+      observer.disconnect();
+      animation.cancel();
+    }
+  };
+}
 </script>
 
 <a
+  use:revealCard
   href="/projects/{project.slug}"
   class="project-card group block rounded-2xl overflow-hidden bg-white border border-stone-200"
 >

@@ -3,30 +3,55 @@
     import { onMount } from "svelte";
   
     let newsSection: HTMLElement;
+    let newsTitle = $state("News");
+let showCursor = $state(false);
+
+onMount(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  showCursor = true;
+
+  const frames = [
+    "", "N", "Ne", "New", "News", "New", "Ne", "N"
+  ];
+
+  let i = 0;
+  let timer: number;
+
+  function tick() {
+    newsTitle = frames[i];
+    timer = window.setTimeout(tick, i === 4 ? 2000 : 120);
+    i = (i + 1) % frames.length;
+  }
+
+  tick();
+
+  return () => window.clearTimeout(timer);
+});
   
     const news = [
-      {
-        date: "2026.12",
-        content: "My co-first-authored full paper has been accepted to ACM CHI 2027! See you in Pittsburgh!",
-        link: "",
-        linkText: "",
-        suffix: ""
-      },
-      {
-        date: "2026.09",
-        content: "Submitted two full papers to ACM CHI 2027, including one as co-first author.",
-        link: "",
-        linkText: "",
-        suffix: ""
-      },
-      {
-        date: "2025.09",
-        content: "Started my M.A. in Digital Studies at the ",
-        link: "https://digitalstudies.uchicago.edu/overview/masters-program/digital-media/",
-        linkText: "University of Chicago",
-        suffix: "."
-      }
-    ];
+        {
+  date: "2026.12",
+  content: "My co-first-authored full paper has been accepted to ACM CHI 2027! See you in Pittsburgh!",
+  link: "",
+  linkText: "",
+  suffix: ""
+},
+  {
+    date: "2026.09",
+    content: "Submitted two full papers to ACM CHI 2027, including one as co-first author.",
+    link: "",
+    linkText: "",
+    suffix: ""
+  },
+  {
+    date: "2025.09",
+    content: "Started my M.A. in Digital Studies at the ",
+    link: "https://digitalstudies.uchicago.edu/overview/masters-program/digital-media/",
+    linkText: "University of Chicago",
+    suffix: "."
+  }
+];
   
     onMount(() => {
       if (
@@ -75,12 +100,17 @@
     class="w-full max-w-3xl mx-auto px-6 pt-6 pb-10 md:pb-12"
     aria-labelledby="news-heading"
   >
-    <h2
-      id="news-heading"
-      class="font-display text-4xl md:text-5xl italic text-stone-800 mb-9"
-    >
-      News
-    </h2>
+<h2
+id="news-heading"
+class="font-display text-4xl md:text-5xl italic text-stone-800 mb-9 text-center"
+>
+<span class="sr-only">News</span>
+<span aria-hidden="true">
+  {newsTitle}{#if showCursor}<span
+    class="inline-block w-[2px] h-[1em] bg-stone-800 ml-1 animate-pulse align-middle"
+  ></span>{/if}
+</span>
+</h2>
   
     <div class="relative">
   
@@ -136,10 +166,10 @@
         transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   
-    .news-entry.news-hidden {
-      opacity: 0;
-      transform: translateY(12px);
-    }
+    .news-entry:global(.news-hidden) {
+  opacity: 0;
+  transform: translateY(12px);
+}
   
     @media (prefers-reduced-motion: reduce) {
       .news-entry {

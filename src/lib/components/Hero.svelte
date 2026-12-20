@@ -6,39 +6,17 @@
 <section class="pt-44 pb-20 px-6">
   <div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-10">
     <!-- Avatar -->
-    <!-- Avatar with flip effect -->
-    <div class="w-48 h-48 shrink-0 flip-container">
-      <div class="flip-inner relative w-full h-full">
-        <!-- Front: avatar -->
-        <div
-          class="absolute inset-0 rounded-full overflow-hidden bg-stone-200 border-2 border-stone-100 shadow-sm"
-          style="backface-visibility: hidden;"
-        >
-          <img
-            src={personalInfo.avatar}
-            alt={personalInfo.name}
-            class="w-full h-full object-cover"
-            onerror={(e: Event) => {
-              (e.currentTarget as HTMLImageElement).style.display = "none";
-            }}
-          />
-        </div>
-        <!-- Back: real photo -->
-        <div
-          class="absolute inset-0 rounded-full overflow-hidden bg-stone-200 border-2 border-stone-100 shadow-sm"
-          style="backface-visibility: hidden; transform: rotateY(180deg);"
-        >
-          <img
-            src="/images/photo-back.jpg"
-            alt="{personalInfo.name} photo"
-            class="w-full h-full object-cover"
-            onerror={(e: Event) => {
-              (e.currentTarget as HTMLImageElement).style.display = "none";
-            }}
-          />
-        </div>
-      </div>
-    </div>
+<!-- Avatar -->
+<div
+  class="w-48 h-48 shrink-0 rounded-full overflow-hidden bg-stone-200 border-2 border-stone-100 shadow-sm"
+>
+  <img
+    src={personalInfo.avatar}
+    alt={personalInfo.name}
+    class="w-full h-full object-cover"
+    style="transform: translate(1.5%, -3%) scale(1.87);"
+  />
+</div>
 
     <!-- Bio text -->
 

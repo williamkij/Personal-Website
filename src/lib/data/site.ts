@@ -14,7 +14,7 @@ export const personalInfo: PersonalInfo = {
 	email: 'yuejin1@uchicago.edu',
 	location: 'Chicago, IL',
 	bio: `I'm Memphis, an **HCI researcher** and **designer** with a background in human-computer interaction. I completed my undergraduate studies at the University of Queensland and am currently pursuing graduate work at the University of Chicago. My research interests include interactive systems, user experience design, and emerging technologies.`,
-	avatar: '/images/avatar.jpg', // ← Put your photo at /static/images/avatar.png
+	avatar: '/images/memphis.jpg', // ← Put your photo at /static/images/avatar.png
 	socialLinks: [
 		{ platform: 'GitHub', href: 'https://github.com/williamkij' },
 		{ platform: 'LinkedIn', href: 'https://www.linkedin.com/in/yue-jin-106623250/' },

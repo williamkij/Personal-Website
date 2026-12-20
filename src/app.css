@@ -36,17 +36,7 @@
 	.playground-item:hover::after {
 		@apply opacity-100;
 	}
-.flip-container {
-	perspective: 500px;
-}
-.flip-container .flip-inner {
-	transform-style: preserve-3d;
-	transition: transform 0.7s ease;
-	transform: rotateY(0deg);
-}
-.flip-container:hover .flip-inner {
-	transform: rotateY(180deg);
-}
+
 }
 @keyframes scroll-right {
 	0% { transform: translateX(0); }
