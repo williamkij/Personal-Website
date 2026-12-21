@@ -23,6 +23,6 @@ export const personalInfo: PersonalInfo = {
 };
 
 export const navLinks: NavLink[] = [
-	{ label: 'Works', href: '/#featured-works' },
+	{ label: 'Publications', href: '/#publications' },
 	{ label: 'About', href: '/about' }
 ];

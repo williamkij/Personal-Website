@@ -1,22 +1,97 @@
 <script lang="ts">
     import { publications } from "@/data/publications";
-  
-    const papers = [...publications].sort((a, b) => b.year - a.year);
+    import TorquePods from "./TorquePods.svelte";
+    import LiquidTimeline from "./LiquidTimeline.svelte";
+    const papers = [...publications].sort(
+  (a, b) => b.year - a.year
+);
 
-    const authorLinks: Record<string, string> = {
+const authorLinks: Record<string, string> = {
   "Jiawen Yao": "https://www.jiawenyao.com/",
   "Liang He": "https://www.lianghe.me/",
   "Ken Nakagaki": "https://www.ken-nakagaki.com/"
 };
-  
-    const demos = [
-      "Boxing glove",
-      "Table tennis paddle",
-      "Dumbbell",
-      "Stopper"
-    ];
-  
-    let active = $state(-1);
+
+const demos = [
+  "Boxing glove",
+  "Table tennis paddle",
+  "Dumbbell",
+  "Stopper"
+];
+
+let active = $state(-1);
+    const pubTitle = "Publications";
+
+let pubText = $state(pubTitle);
+let pubTyping = $state(false);
+
+function typePublications(node: HTMLElement) {
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  let index = 0;
+  let deleting = false;
+  let timer: number;
+  let running = false;
+
+  pubText = "";
+
+  function type() {
+    if (!running) return;
+
+    if (!deleting) {
+      index++;
+      pubText = pubTitle.slice(0, index);
+
+      if (index === pubTitle.length) {
+        deleting = true;
+        timer = window.setTimeout(type, 2000);
+        return;
+      }
+    } else {
+      index--;
+      pubText = pubTitle.slice(0, index);
+
+      if (index === 0) {
+        deleting = false;
+      }
+    }
+
+    timer = window.setTimeout(type, 120);
+  }
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (running) return;
+
+        running = true;
+        pubTyping = true;
+
+        timer = window.setTimeout(type, 120);
+      } else {
+        running = false;
+        clearTimeout(timer);
+      }
+    },
+    {
+      threshold: 0.1
+    }
+  );
+
+  observer.observe(node);
+
+  return {
+    destroy() {
+      running = false;
+      observer.disconnect();
+      clearTimeout(timer);
+    }
+  };
+}
   
     function preview(i: number, event: PointerEvent) {
       if (
@@ -26,6 +101,72 @@
         active = i;
       }
     }
+
+    /* Publications Scroll Reveal */
+
+function publicationReveal(node: HTMLElement) {
+  const reduce = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  if (
+    reduce.matches ||
+    !("IntersectionObserver" in window) ||
+    typeof node.animate !== "function" ||
+    node.getBoundingClientRect().top < window.innerHeight
+  ) return;
+
+  let animation: Animation | undefined;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      show();
+
+      if (reduce.matches) return;
+
+      animation = node.animate(
+        [
+          {
+            opacity: 0,
+            transform: "translateY(18px)"
+          },
+          {
+            opacity: 1,
+            transform: "translateY(0)"
+          }
+        ],
+        {
+          duration: 650,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      );
+    },
+    {
+      rootMargin: "0px 0px -20px 0px"
+    }
+  );
+
+  function show() {
+    observer.disconnect();
+    node.style.removeProperty("opacity");
+    node.removeEventListener("focusin", show);
+  }
+
+  node.style.opacity = "0";
+
+  node.addEventListener("focusin", show);
+
+  observer.observe(node);
+
+  return {
+    destroy() {
+      show();
+      animation?.cancel();
+    }
+  };
+}
   </script>
   
   <section
@@ -35,19 +176,64 @@
   >
     <!-- Section title -->
     <h2
-      id="pub-heading"
-      class="font-display text-4xl md:text-5xl italic text-stone-800 mb-10 text-center"
-    >
-      Publications
-    </h2>
+    id="pub-heading"
+    use:typePublications
+    class="font-display text-4xl md:text-5xl italic text-stone-800 mb-10 text-center"
+  >
+    <span class="sr-only">Publications</span>
   
+    <span aria-hidden="true">{pubText}</span>{#if pubTyping}<span
+      aria-hidden="true"
+      class="inline-block w-[2px] h-[1em] bg-stone-800 ml-1 animate-pulse align-middle"
+    ></span>{/if}
+  </h2>
+
+    <!-- Featured Publication: TorquePods -->
+    <div
+  class="mb-20 md:mb-24"
+  use:publicationReveal
+>
+        <TorquePods>
+  
+          <div class="mt-4 flex flex-wrap gap-2">
+  
+            <a
+              href="https://drive.google.com/file/d/1ooqcxN05aL3Hmz1GgKbpVH4dR74S2wnB/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tp-resource" id="tp-paper-link"
+            >
+              Paper ↗
+            </a>
+  
+            <a
+              href="https://drive.google.com/file/d/11YQ7csV57K2Z3pOVkM8tT3lMSsnKkMf8/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tp-resource" id="tp-video-link"
+            >
+              Video ↗
+            </a>
+  
+          </div>
+  
+        </TorquePods>
+      </div>
+
+    <!-- Other Publications -->
     <div class="max-w-[1200px] mx-auto space-y-16">
   
       {#each papers as paper, i (paper.slug)}
   
         {@const primary = paper.links.find(link => link.label === "Paper") ?? paper.links[0]}
   
-        <article class="publication">
+        <article
+        class="publication"
+        use:publicationReveal
+        data-year={i === 0 || papers[i - 1].year !== paper.year
+          ? paper.year
+          : ""}
+      >
   
           <!-- Year -->
           <div class="text-lg font-semibold text-stone-800">
@@ -189,8 +375,10 @@
       {/each}
   
     </div>
+    <LiquidTimeline />
+
   </section>
-  
+
   <style>
     /* Publication layout */
   
@@ -407,103 +595,161 @@
   text-decoration-color: #1c1917;
 }
 
-/* Liquid Glass Button */
+/* Unified Liquid Glass Buttons */
 
-.glass-button {
+#publications .glass-button,
+#publications .tp-resource {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
 
-  padding: 11px 24px;
+  height: 44px;
+  padding: 0 24px;
+
+  box-sizing: border-box;
+  border: none;
   border-radius: 999px;
 
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: #292524;
   text-decoration: none;
+  white-space: nowrap;
+  color: #1d1d1f;
 
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.8),
-    rgba(235, 235, 235, 0.35)
-  );
-
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-
-  border: 1px solid rgba(255, 255, 255, 0.85);
-
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 1),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.05),
-    0 2px 6px rgba(0, 0, 0, 0.04),
-    0 6px 18px rgba(0, 0, 0, 0.06);
-
+  cursor: pointer;
   overflow: hidden;
   isolation: isolate;
-  cursor: pointer;
 
-  transition:
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s ease;
+  background:
+    linear-gradient(
+      175deg,
+      rgba(255, 255, 255, 0.28),
+      transparent 42%
+    ),
+    var(--pub-fill, #f0f0f3);
+
+  box-shadow:
+    0 1px 2px rgba(20, 22, 30, 0.05),
+    0 3px 8px rgba(20, 22, 30, 0.04);
+
+    transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease;
 }
 
-/* Glass reflection */
+/* TorquePods Paper */
 
-.glass-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+#publications #tp-paper-link,
+#publications .tp-paper {
+  --pub-fill: #ffda37;
+}
 
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.85) 48%,
-    transparent 75%
-  );
+/* TorquePods Video */
 
-  transform: translateX(-120%);
-  transition: transform 0.65s ease;
-  pointer-events: none;
+#publications #tp-video-link,
+#publications .tp-video {
+  --pub-fill: #e8e8ed;
+}
+
+/* Remove previous glass reflections */
+
+#publications .glass-button::before,
+#publications .glass-button::after,
+#publications .tp-resource::before,
+#publications .tp-resource::after {
+  content: none;
 }
 
 /* Hover */
 
-.glass-button:hover {
-  transform: translateY(-2px) scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  #publications .glass-button:hover,
+  #publications .tp-resource:hover {
+    transform: translateY(-2px) scale(1.035);
 
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 1),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.04),
-    0 4px 10px rgba(0, 0, 0, 0.06),
-    0 10px 24px rgba(0, 0, 0, 0.09);
-}
-
-.glass-button:hover::before {
-  transform: translateX(120%);
+    box-shadow:
+      0 2px 4px rgba(20, 22, 30, 0.05),
+      0 6px 16px rgba(20, 22, 30, 0.09);
+  }
 }
 
 /* Press */
 
-.glass-button:active {
-  transform: scale(0.96);
-  transition-duration: 0.12s;
+#publications .glass-button:active,
+#publications .tp-resource:active {
+  transform: scale(0.975);
+
+  box-shadow:
+    0 1px 2px rgba(20, 22, 30, 0.06);
 }
 
-.glass-button:focus-visible {
-  outline: 2px solid #78716c;
-  outline-offset: 4px;
+/* Keyboard focus */
+
+#publications .glass-button:focus-visible,
+#publications .tp-resource:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 3px;
 }
+
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-button,
-  .glass-button::before {
+  #publications .glass-button,
+  #publications .tp-resource,
+  #publications .glass-button:hover,
+  #publications .tp-resource:hover,
+  #publications .glass-button:active,
+  #publications .tp-resource:active {
     transition: none;
-    transform: none !important;
+    transform: none;
   }
 }
+
+    /* Publications Timeline */
+
+/* Responsive Liquid Glass Timeline */
+
+#publications {
+  position: relative;
+
+  --timeline-width: clamp(
+    54px,
+    calc(22px + 5.15vw),
+    96px
+  );
+
+  --publication-right: clamp(
+    12px,
+    calc(15vw - 112px),
+    var(--timeline-width)
+  );
+
+  padding-left: var(--timeline-width);
+  padding-right: var(--publication-right);
+}
+
+/* 保持 Publications 标题居中 */
+
+#publications #pub-heading {
+  margin-left: calc(-1 * var(--timeline-width));
+  margin-right: calc(-1 * var(--publication-right));
+}
+
+/* 保证 TorquePods 不会覆盖时间轴 */
+
+#publications :global(.tp-feature) {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* 隐藏原来的静态年份 */
+
+#publications .publication > div:first-child {
+  display: none;
+}
+
+  
   </style>
