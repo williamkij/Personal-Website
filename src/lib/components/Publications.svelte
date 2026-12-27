@@ -2,6 +2,9 @@
     import { publications } from "@/data/publications";
     import TorquePods from "./TorquePods.svelte";
     import LiquidTimeline from "./LiquidTimeline.svelte";
+
+    const enableTorquePodsLinks = false;
+
     const papers = [...publications].sort(
   (a, b) => b.year - a.year
 );
@@ -198,7 +201,12 @@ function publicationReveal(node: HTMLElement) {
           <div class="mt-4 flex flex-wrap gap-2">
   
             <a
-              href="https://drive.google.com/file/d/1ooqcxN05aL3Hmz1GgKbpVH4dR74S2wnB/view?usp=sharing"
+              href={enableTorquePodsLinks
+                ? "https://drive.google.com/file/d/1ooqcxN05aL3Hmz1GgKbpVH4dR74S2wnB/view?usp=sharing"
+                : undefined}
+              aria-disabled={!enableTorquePodsLinks}
+              tabindex={enableTorquePodsLinks ? undefined : 0}
+              aria-label={enableTorquePodsLinks ? undefined : "Paper, coming soon"}
               target="_blank"
               rel="noopener noreferrer"
               class="tp-resource" id="tp-paper-link"
@@ -207,7 +215,12 @@ function publicationReveal(node: HTMLElement) {
             </a>
   
             <a
-              href="https://drive.google.com/file/d/11YQ7csV57K2Z3pOVkM8tT3lMSsnKkMf8/view?usp=sharing"
+              href={enableTorquePodsLinks
+                ? "https://drive.google.com/file/d/11YQ7csV57K2Z3pOVkM8tT3lMSsnKkMf8/view?usp=sharing"
+                : undefined}
+              aria-disabled={!enableTorquePodsLinks}
+              tabindex={enableTorquePodsLinks ? undefined : 0}
+              aria-label={enableTorquePodsLinks ? undefined : "Video, coming soon"}
               target="_blank"
               rel="noopener noreferrer"
               class="tp-resource" id="tp-video-link"
@@ -704,6 +717,60 @@ function publicationReveal(node: HTMLElement) {
   #publications .tp-resource:active {
     transition: none;
     transform: none;
+  }
+}
+
+/* Coming Soon Liquid Glass Tooltip */
+
+#publications .tp-resource[aria-disabled="true"] {
+  position: relative;
+  overflow: visible;
+  cursor: default;
+}
+
+#publications .tp-resource[aria-disabled="true"]::after {
+  content: "Coming soon";
+  position: absolute;
+  inset: auto;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(245, 245, 247, 0.82);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.94);
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    opacity 0.22s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#publications .tp-resource[aria-disabled="true"]:is(:hover, :focus-visible) {
+  z-index: 10;
+}
+
+#publications .tp-resource[aria-disabled="true"]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #publications .tp-resource[aria-disabled="true"]::after {
+    transition: none;
   }
 }
 
