@@ -1,6 +1,7 @@
 <script>
     import { onMount } from 'svelte';
   
+    export let detailsHref;
     let root;
   
     const base = '/images/publications/torquepods';
@@ -792,9 +793,11 @@ aria-label="TorquePods publication"
         Full Paper accepted
       </p>
   <h3>
-    TorquePods: Expanding the Expressive Range of
-    Momentum-Based Flywheel Haptics via High-Fidelity
-    Temporal Control and Multi-Module Coordination
+    <a class="tp-details-title" href={detailsHref} data-sveltekit-reload>
+      TorquePods: Expanding the Expressive Range of
+      Momentum-Based Flywheel Haptics via High-Fidelity
+      Temporal Control and Multi-Module Coordination
+    </a>
   </h3>
 
   <!-- 论文作者 -->
@@ -821,6 +824,25 @@ aria-label="TorquePods publication"
 </div>
 </article>
 <style>
+
+.tp-details-title {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.13em;
+  text-decoration-color: rgb(27 27 29 / 52%);
+}
+
+.tp-details-title:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.tp-details-title:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+
     /* TorquePods 整体布局 */
   
     .tp-feature {

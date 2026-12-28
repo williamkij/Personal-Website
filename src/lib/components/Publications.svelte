@@ -4,6 +4,7 @@
     import LiquidTimeline from "./LiquidTimeline.svelte";
 
     const enableTorquePodsLinks = false;
+    const torquePodsDetails = "/torquepods.html";
 
     const papers = [...publications].sort(
   (a, b) => b.year - a.year
@@ -196,7 +197,7 @@ function publicationReveal(node: HTMLElement) {
   class="mb-20 md:mb-24"
   use:publicationReveal
 >
-        <TorquePods>
+        <TorquePods detailsHref={torquePodsDetails}>
   
           <div class="mt-4 flex flex-wrap gap-2">
   
@@ -226,6 +227,15 @@ function publicationReveal(node: HTMLElement) {
               class="tp-resource" id="tp-video-link"
             >
               Video ↗
+            </a>
+
+            <a
+              href={torquePodsDetails}
+              data-sveltekit-reload
+              class="tp-resource tp-details"
+              aria-label="TorquePods details"
+            >
+              Details ↗
             </a>
   
           </div>
@@ -664,6 +674,17 @@ function publicationReveal(node: HTMLElement) {
 #publications #tp-video-link,
 #publications .tp-video {
   --pub-fill: #e8e8ed;
+}
+
+#publications .tp-resource.tp-details {
+  background: #101010;
+  color: #fff;
+}
+
+@media (max-width: 420px) {
+  #publications .tp-resource {
+    padding-inline: clamp(10px, 3.5vw, 15px);
+  }
 }
 
 /* Remove previous glass reflections */
