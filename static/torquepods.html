@@ -3,8 +3,14 @@
 <title>TorquePods | Memphis Yue Jin</title>
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="referrer" content="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap"
+    rel="stylesheet"
+/>
 <style>
-html { scroll-behavior:smooth; scroll-padding-top:68px; background:#fff }
+html { scroll-behavior:smooth; scroll-padding-top:80px; background:#fff }
 body { margin:0 }
 .tp {
   --ink:#171719; --muted:#626267; --gold:#ffda33; --fog:#f6f6f7;
@@ -19,16 +25,38 @@ body { margin:0 }
 .tp :focus-visible { outline:3px solid #4884ec; outline-offset:5px }
 .tp :is(a,button) svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 .tp .wrap { width:min(86%,1216px); margin-inline:auto }
-.tp header { position:sticky; top:0; z-index:10; background:#fafafaaf; backdrop-filter:saturate(155%) blur(26px); -webkit-backdrop-filter:saturate(155%) blur(26px); border-bottom:1px solid #1616160d }
+.tp { --header-space:69px }
+.tp header {
+  position:sticky;top:0;z-index:10;pointer-events:none;
+  height:var(--header-space);padding-top:16px;
+}
+.tp .hero {margin-top:calc(-1 * var(--header-space));padding-top:var(--header-space)}
 .tp :is(nav,.links,.brand,.paperlink,.actions,.btn,.watch,.kicker,.signal,.labnote,.wavehead,.demoheader,.controls,footer,.axis,.textlink) { display:flex; align-items:center }
-.tp nav { height:68px; gap:36px; font-size:14px; font-weight:500 }
-.tp .brand { font:italic 25px Georgia,serif; letter-spacing:-.045em; gap:6px; margin-right:auto }
-.tp .brand svg { width:16px; margin-left:-4px }
-.tp .links { gap:32px; color:#555559 }
+.tp header nav.wrap {
+  position:relative;isolation:isolate;pointer-events:auto;
+  width:90%;max-width:896px;height:54px;
+  padding:0 12px 0 32px;gap:32px;border-radius:999px;
+  font:400 14px/20px "Sora",system-ui,sans-serif;
+  letter-spacing:normal;color:#1c1917;
+  transition:color .28s ease;
+}
+.tp header nav::before {
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:0 10px 15px -3px rgb(0 0 0 / 5%),0 4px 6px -4px rgb(0 0 0 / 5%);
+  transition:background-color .28s ease,border-color .28s ease;
+}
+.tp header :is(a,button):focus-visible{outline-offset:2px}
+.tp header .brand {font:italic 400 20px/28px "Source Serif 4",Georgia,serif;letter-spacing:normal;gap:5px;margin-right:auto;transition:color .2s}
+.tp header .brand:hover {color:#2563eb}
+.tp header.night .brand:hover {color:#a3c8ff}
+.tp .brand svg {width:14px;height:14px;margin-left:-5px}
+.tp .links {gap:32px;color:#57534e}
 .tp .links a { position:relative; padding:10px 0 }
 .tp .links a:after { content:""; position:absolute; bottom:3px; left:0; width:100%; height:2px; background:#eac21b; transform:scaleX(0); transition:transform .28s }
 .tp .links a:is(:hover,[aria-current]):after { transform:scaleX(1) }
-.tp .paperlink { gap:7px; padding:8px 17px; background:#1c1c1e; color:white; border-radius:30px; font-size:13px }
+.tp .paperlink {gap:7px;padding:8px 17px;background:#1c1c1e;color:white;border-radius:30px;font-size:13px;font-weight:500;white-space:nowrap}
 .tp .paperlink svg { width:14px; height:14px }
 .tp .hero { overflow:clip; background:radial-gradient(ellipse at 69% 39%,#fff 0,transparent 46%),linear-gradient(165deg,#fcfcfc,#f6f6f7 63%,#eeeef0) }
 .tp .first { position:relative; min-height:clamp(650px,calc(100svh - 69px),970px); display:grid; grid-template-columns:49% 51%; align-items:center; padding:28px 0 80px }
@@ -177,8 +205,6 @@ body { margin:0 }
   .tp .hardware { gap:4%; grid-template-columns:48% 48% }
 }
 @media(max-width:800px) {
-  .tp .links { gap:20px }
-  .tp nav { gap:22px; font-size:13px; height:60px }
   .tp .first { display:flex; flex-direction:column; justify-content:center; min-height:calc(100svh - 61px); padding:clamp(48px,7svh,82px) 0 78px; gap:25px }
   .tp .intro { text-align:center }
   .tp .kicker,.tp .actions { justify-content:center }
@@ -207,10 +233,7 @@ body { margin:0 }
   .tp .publication h3 { font-size:24px }
 }
 @media(max-width:620px) {
-  .tp .links a:not([href="#applications"]) { display:none }
-  .tp .brand { font-size:22px; gap:3px }
   .tp .paperlink { font-size:12px; padding:8px 13px }
-  .tp nav { gap:16px }
   .tp .wrap { width:89% }
   .tp h2 { font-size:clamp(36px,10.4vw,52px) }
   .tp .lead { font-size:18px }
@@ -237,7 +260,6 @@ body { margin:0 }
 @media(max-width:370px) {
   .tp .actions { gap:14px; font-size:13px }
   .tp .btn { padding:12px; gap:6px }
-  .tp .links {display:none}
   .tp .product { width:100% }
   .tp .publication h3 { font-size:20px }
 }
@@ -340,9 +362,10 @@ body { margin:0 }
 .tp dialog:focus-visible {outline:none}
 html:has(.tp dialog[open]) {overflow:hidden}
 
-@media(min-width:801px) and (max-width:1100px){.tp .links {gap:17px}}
+@media(min-width:801px) and (max-width:940px){
+ .tp header nav.wrap,.tp .links {gap:20px}
+}
 @media(max-width:800px){
- .tp .links a[href="#coordination"] {display:none}
  .tp .podmark {width:21px;height:21px}
 }
 @media(max-width:620px){
@@ -475,18 +498,9 @@ html:has(.tp dialog[open]) {overflow:hidden}
 .tp .waveplot{margin-top:auto}
 @media(max-width:380px){.tp .wavefacts{gap:8px}.tp .wavefacts strong{font-size:18px}.tp .wavefacts span{font-size:13px}.tp .wave{padding:18px 14px}}
 
-@media(max-width:800px){
- .tp .links a[href="#hardware"]{display:none}
- .tp .links a[href="#v2-editor"]{display:block}
- .tp .links {display:flex}
-}
-@media(max-width:620px){
- .tp .links a[href="#applications"]{display:none}
-}
-@media(max-width:370px){
- .tp nav {gap:9px}
- .tp .paperlink{padding:7px 10px}
-}
+
+
+
 /* Opening */
 .tp .intro h1 {letter-spacing:-.069em}
 .tp .intro p{font-size:clamp(20px,1.81vw,27px);max-width:19em;line-height:1.34;letter-spacing:-.03em}
@@ -572,9 +586,9 @@ html:has(.tp dialog[open]) {overflow:hidden}
  .tp .second .moment+.moment{pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){.tp .picker:before{transition:none}.tp .moment img,.tp .moment+.moment img{transform:translateX(-50%)}}
-.tp header {background:#fafafadf;transition:background .28s ease,color .28s ease,border-color .28s ease}
 .tp header .links,.tp header .paperlink{transition:color .28s ease,background-color .28s ease}
-.tp header.night{background:#101012cf;color:#fafafa;border-bottom-color:#ffffff17}
+.tp header.night nav{color:#fafafa}
+.tp header.night nav::before{background:rgb(24 24 26 / 66%);border-color:rgb(255 255 255 / 17%)}
 .tp header.night .links {color:#e5e5e8}
 .tp header.night .paperlink {color:#171719;background:#fafafa}
 .tp .moment img{-webkit-mask-image:linear-gradient(to right,transparent,black 23%,black 80%,transparent),linear-gradient(to bottom,transparent,black 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -791,18 +805,26 @@ html:has(.tp dialog[open]) {overflow:hidden}
 .tp .textlink:not(.copy-paper):hover span{transform:scale(1.16)}
 .tp .textlink:not(.copy-paper):hover svg{transform:translate(1px,-1px)}
 @media(max-width:800px){
- .tp nav.wrap{gap:10px;height:60px}
+ .tp {--header-space:61px}
+ .tp header{padding-top:11px}
+ .tp header nav.wrap{gap:clamp(4px,2vw,12px);height:50px;padding:0 7px 0 clamp(14px,5vw,26px)}
  .tp header .indexButton{display:grid;place-items:center;width:44px;height:44px}
  .tp .indexButton svg{width:22px;height:22px;transition:transform .24s}
  .tp .indexButton[aria-expanded=true] svg{transform:rotate(180deg)}
- .tp header nav #chapters{display:none;position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 61px);overflow:auto;padding:10px 7% 22px;background:#fafafa;box-shadow:0 25px 40px #0001;overscroll-behavior:contain}
- .tp header.night nav #chapters{background:#161617}
+ .tp header nav #chapters{
+   display:none;position:absolute;inset:calc(100% + 8px) 0 auto;
+   max-height:calc(100dvh - 85px);overflow:auto;overscroll-behavior:contain;
+   padding:6px 22px 10px;border:1px solid rgb(255 255 255 / 60%);border-radius:24px;
+   background:rgb(255 255 255 / 85%);box-shadow:0 12px 30px #0001;
+   -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+ }
+ .tp header.night nav #chapters{background:rgb(22 22 24 / 86%);border-color:#ffffff24}
  .tp header.indexed nav #chapters{display:block}
  .tp nav #chapters a{display:block;padding:13px 0;font-size:16px;line-height:1.25;font-weight:500}
  .tp nav #chapters a+a{border-top:1px solid #8883}
  .tp nav #chapters a:after{display:none}
  .tp nav #chapters a[aria-current]{font-weight:650}
- html{scroll-padding-top:61px}
+ html{scroll-padding-top:72px}
 }
 /* Typography and chapter rhythm */
 .tp .intro p strong{display:inline}
@@ -979,6 +1001,10 @@ html:has(.tp dialog[open]) {overflow:hidden}
 @media (max-width:800px) {
   .tp .hero .intro .kicker {font-size:clamp(17px,4.5vw,20px);letter-spacing:-.02em}
   .tp .hero .intro h1 {margin-top:8px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ .tp header nav::before {background:#ffffffed}
+ .tp header.night nav::before {background:#18181af2}
 }
 </style></head><body>
 
